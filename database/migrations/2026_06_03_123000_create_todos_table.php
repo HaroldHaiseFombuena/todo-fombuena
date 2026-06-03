@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('todos', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->enum('priority', ['normal', 'medium', 'high'])->default('normal');
+            $table->enum('status', ['pending', 'completed'])->default('pending');
+            $table->dateTime('due_date')->nullable();
+            $table->timestamp('created_date')->useCurrent();
+            $table->timestamp('modified_date')->useCurrent();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('todos');
+    }
+};
