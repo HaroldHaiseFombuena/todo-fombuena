@@ -34,6 +34,11 @@ You can also watch bite-sized lessons with real-world projects on [Laravel Learn
 Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
 
 ```bash
+//run this first
+1.copy .env.example .env
+2.php artisan key:generate
+3.New-Item -Path "database\database.sqlite" -ItemType File
+4. php artisan migrate
 composer require laravel/boost --dev
 
 php artisan boost:install
