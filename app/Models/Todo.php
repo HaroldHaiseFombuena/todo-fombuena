@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['title', 'priority', 'status', 'due_date'])]
+#[Fillable(['title', 'priority', 'status', 'due_date', 'project', 'tags'])]
 class Todo extends Model
 {
     /** @use HasFactory<\Database\Factories\TodoFactory> */
@@ -33,6 +33,7 @@ class Todo extends Model
             'due_date' => 'datetime',
             'created_date' => 'datetime',
             'modified_date' => 'datetime',
+            'tags' => 'array',
         ];
     }
 }

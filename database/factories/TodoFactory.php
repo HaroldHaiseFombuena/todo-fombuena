@@ -22,6 +22,8 @@ class TodoFactory extends Factory
             'priority' => fake()->randomElement(['normal', 'medium', 'high']),
             'status' => fake()->randomElement(['pending', 'completed']),
             'due_date' => fake()->optional(0.8)->dateTimeBetween('now', '+1 month'),
+            'project' => fake()->randomElement(['QuestBoard', 'Design System', 'Vapor API', 'Personal']),
+            'tags' => fake()->randomElements(['Feature', 'Bug', 'Refactor', 'Marketing', 'Core'], 2),
         ];
     }
 }

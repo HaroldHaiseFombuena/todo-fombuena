@@ -17,6 +17,8 @@ return new class extends Migration
             $table->enum('priority', ['normal', 'medium', 'high'])->default('normal');
             $table->enum('status', ['pending', 'completed'])->default('pending');
             $table->dateTime('due_date')->nullable();
+            $table->string('project')->nullable();
+            $table->json('tags')->nullable();
             $table->timestamp('created_date')->useCurrent();
             $table->timestamp('modified_date')->useCurrent();
         });
